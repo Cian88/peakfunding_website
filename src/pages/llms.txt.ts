@@ -22,7 +22,7 @@ export const GET: APIRoute = () => {
     const pitch = peakPitch(lang), livre = ebook(lang);
     const items = [
       ...(PEAK_PITCH_OUVERT ? [
-        `- [PEAK PITCH](${lien('/peak-pitch/')}): ${pitch.intro} ${en ? `€${PRIX_PITCH} per project, one-off payment, VAT not applicable.` : `${PRIX_PITCH} € par projet, paiement unique, TVA non applicable. Questionnaire et PDF en français.`}`,
+        `- [PEAK PITCH](${lien('/peak-pitch/')}): ${pitch.intro} ${en ? `€${PRIX_PITCH} per project, one-off payment, including 20% French VAT.` : `${PRIX_PITCH} € TTC par projet, paiement unique, TVA à 20 % incluse. Questionnaire et PDF en français.`}`,
         `  ${pitch.livrables.map((l) => l.titre).join(' · ')}. ${pitch.limites.join(' ')}`,
       ] : []),
       ...(exchangeOuvert ? [

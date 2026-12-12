@@ -165,9 +165,9 @@ export function service(e: Expertise, lang: Lang) {
   };
 }
 
-/** TVA telle qu'affichée sur chaque page : PEAK PITCH « TVA non applicable » (aucune mention),
+/** TVA telle qu'affichée sur chaque page : PEAK PITCH TTC (20 %, depuis le 12 décembre 2026),
     PEAK EXCHANGE TTC (20 %), livre TTC (5,5 %). */
-const TVA_INCLUSE: Record<string, boolean | undefined> = { '/peak-exchange': true, '/livre': true };
+const TVA_INCLUSE: Record<string, boolean | undefined> = { '/peak-pitch': true, '/peak-exchange': true, '/livre': true };
 
 function offreEnLigne(page: string, prix: number, item: string, chemin?: string) {
   const tva = chemin ? TVA_INCLUSE[chemin] : undefined;
@@ -200,7 +200,7 @@ export function offrePeakPitch(lang: Lang) {
     provider: { '@id': ID_ORGANISATION }, areaServed: { '@type': 'Country', name: 'France' },
     availableChannel: { '@type': 'ServiceChannel', serviceUrl: page, availableLanguage: 'fr' },
     audience: texte.pourQui.map((profil) => ({ '@type': 'Audience', audienceType: profil.titre })),
-    offers: { ...offreEnLigne(page, PRIX_PITCH, id), description: texte.service.offre },
+    offers: { ...offreEnLigne(page, PRIX_PITCH, id, '/peak-pitch'), description: texte.service.offre },
   };
 }
 
